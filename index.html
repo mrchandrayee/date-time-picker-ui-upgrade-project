@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Date & Time Picker UI Upgrade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="heading">
+      <h1>DATE &amp; TIME PICKER<br>UI UPGRADE</h1>
+      <p>HTML | CSS | JS</p>
+    </header>
+
+    <section class="section basic-section">
+      <h2>Basic Date &amp; Time Picker UI</h2>
+      <label class="basic-label" for="basic-datetime">Select Date &amp; Time</label>
+      <input id="basic-datetime" class="basic-input" type="datetime-local" aria-label="Select date and time">
+    </section>
+
+    <section class="section premium-section">
+      <h2>Premium Date &amp; Time Picker UI</h2>
+      <div class="premium-wrap" id="picker">
+        <div class="floating-caption">Date &amp; Time</div>
+        <button class="premium-input" id="picker-trigger" type="button" aria-haspopup="dialog" aria-expanded="false">
+          <span class="selected-part"><i class="fa-regular fa-calendar"></i><span id="selected-date">Aug 04, 2026</span></span>
+          <span class="divider"></span>
+          <span class="selected-part"><i class="fa-regular fa-clock"></i><span id="selected-time">06 : 00 PM</span></span>
+          <span class="trigger-icon"><i class="fa-regular fa-calendar-days"></i></span>
+        </button>
+
+        <div class="picker-popup" id="picker-popup" role="dialog" aria-label="Choose date and time" hidden>
+          <div class="calendar-panel">
+            <div class="calendar-header">
+              <button class="nav-btn" id="prev-month" type="button" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+              <div class="month-year">
+                <select id="month-select" aria-label="Month"></select>
+                <select id="year-select" aria-label="Year"></select>
+              </div>
+              <button class="nav-btn" id="next-month" type="button" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <div class="calendar-grid weekdays">
+              <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+            </div>
+            <div class="calendar-grid days" id="calendar-days"></div>
+          </div>
+
+          <div class="time-panel">
+            <div class="time-heading"><i class="fa-regular fa-clock"></i> <span>Time</span></div>
+            <div class="time-columns">
+              <div class="time-column"><label for="hour-select">Hour</label><select id="hour-select" size="5" aria-label="Hour"></select></div>
+              <span class="time-colon">:</span>
+              <div class="time-column"><label for="minute-select">Minute</label><select id="minute-select" size="5" aria-label="Minute"></select></div>
+              <div class="time-column meridiem"><label>AM / PM</label><div class="ampm-buttons"><button type="button" data-period="AM">AM</button><button type="button" data-period="PM" class="chosen">PM</button></div></div>
+            </div>
+            <div class="quick-actions">
+              <button type="button" id="today-btn">Today</button>
+              <button type="button" id="now-btn">Now</button>
+            </div>
+          </div>
+          <div class="popup-footer"><button type="button" id="done-btn">Done</button></div>
+        </div>
+      </div>
+    </section>
+    <footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>
